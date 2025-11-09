@@ -1,0 +1,177 @@
+/* blauw: #4e00ff oranje: #ff7e00*/
+
+
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+
+.top {
+    top: 0;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    width: 100%;
+    height: 100px;
+    background-color: white;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+
+.logo1 {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    width: 250px;
+    height: auto;
+    top: -21px;
+    left: 40px;
+    transition: 0.2s;
+}
+
+.logo1:hover {
+    scale: 1.05;
+    transition: 0.2s;
+}
+
+.vinkjes {
+    position: relative;
+    top: -5px;
+}
+
+.vinkje1 {
+    width: 25px;
+    position: absolute;
+    top: 42px;
+    left: 28%;
+}
+
+.gratislevering {
+    position: absolute;
+    top: 31px;
+    left: 30%;
+}
+
+.vinkje2 {
+    width: 25px;
+    position: absolute;
+    top: 42px;
+    left: 40%;
+}
+
+.gratisopbouw {
+    position: absolute;
+    top: 31px;
+    left: 42%;
+}
+
+.menu {
+    position: relative;
+    top: 31px;
+    font-size: 1.1rem
+
+}
+
+.home img {
+    width: 40px;
+    position: absolute;
+    right: 550px;
+    top: -5px;
+    padding: 3px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.overons {
+    position: absolute;
+    right: 450px;
+    color: #808080;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.contact {
+    position: absolute;
+    right: 350px;
+    color: #808080;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.account {
+    position: absolute;
+    right: 250px;
+    color: #808080;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.huurlijst img {
+    width: 25px;
+    position: absolute;
+    top: -3px;
+    right: 150px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.overons:hover,
+.contact:hover,
+.account:hover,
+.huurlijst img:hover,
+.home img:hover{
+    background-color: #F0F0F0;
+    transition: 0.2s;
+}
+
+.bottom {
+    top: 100px;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    width: 100%;
+    height: 80px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.audio,
+.licht,
+.extra {
+    padding: 10px 20px;
+    margin: 30px;
+    text-decoration: none;
+    border: 2px solid #808080;
+    color: black;
+    transition: 0.2s;
+}
+
+.audio:hover,
+.licht:hover,
+.extra:hover {
+    background-color: #4e00ff;
+    color: white;
+}
+
+
