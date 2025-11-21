@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Productpagina</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        header {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .filters {
+            width: 20%;
+        }
+        .products {
+            width: 75%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            padding: 15px;
+            cursor: pointer;
+            transition: transform .2s;
+        }
+        .product:hover {
+            transform: scale(1.03);
+        }
+        .product h3 {
+            margin-top: 10px;
+        }
+        #cart {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #222;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .modal, .cart-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content, .cart-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content button, .cart-content button {
+            margin-top: 10px;
+        }
+        select, button {
+            padding: 5px;
+            margin-top: 10px;
+        }
+        .cart-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛍️ Mini Productpagina</h1>
+</header>
+
+<div class="container">
+    <div class="filters">
+        <h3>Filters</h3>
+        <label for="category">Categorie:</label><br>
+        <select id="category">
+            <option value="all">Alle</option>
+            <option value="elektronica">Elektronica</option>
+            <option value="kleding">Kleding</option>
+            <option value="boeken">Boeken</option>
+        </select>
+        <br><br>
+        <label for="sort">Sorteer op prijs:</label><br>
+        <select id="sort">
+            <option value="none">Geen</option>
+            <option value="low">Laag → Hoog</option>
+            <option value="high">Hoog → Laag</option>
+        </select>
+    </div>
+
+    <div class="products" id="product-list"></div>
+</div>
+
+<div id="cart">🛒 Winkelmand (0)</div>
+
+<!-- Product info modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <p id="modal-price"></p>
+        <button id="add-to-cart">Voeg toe aan winkelmand</button>
+        <button id="close-modal">Sluiten</button>
+    </div>
+</div>
+
+<!-- Cart modal -->
+<div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+        <h3>🛒 Jouw winkelmand</h3>
+        <div id="cart-items"></div>
+        <p class="total" id="cart-total">Totaal: €0</p>
+        <button id="close-cart">Sluiten</button>
+    </div>
+</div>
+
+<script>
+    const products = [
+        { id: 1, name: "Laptop", price: 999, category: "elektronica", description: "Krachtige laptop voor werk en games." },
+        { id: 2, name: "T-shirt", price: 19, category: "kleding", description: "Comfortabel katoenen T-shirt." },
+        { id: 3, name: "Smartphone", price: 699, category: "elektronica", description: "Nieuwste model met geweldige camera." },
+        { id: 4, name: "Roman", price: 14, category: "boeken", description: "Een meeslepende roman over avontuur." },
+        { id: 5, name: "Jeans", price: 49, category: "kleding", description: "Stevige jeans met moderne pasvorm." },
+        { id: 6, name: "Koptelefoon", price: 89, category: "elektronica", description: "Draadloze koptelefoon met ruisonderdrukking." }
+    ];
+
+    let cartItems = [];
+    let filteredProducts = [...products];
+
+    const productList = document.getElementById("product-list");
+    const categorySelect = document.getElementById("category");
+    const sortSelect = document.getElementById("sort");
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDescription = document.getElementById("modal-description");
+    const modalPrice = document.getElementById("modal-price");
+    const addToCartBtn = document.getElementById("add-to-cart");
+    const closeModalBtn = document.getElementById("close-modal");
+    const cart = document.getElementById("cart");
+
+    const cartModal = document.getElementById("cart-modal");
+    const closeCartBtn = document.getElementById("close-cart");
+    const cartItemsDiv = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    let selectedProduct = null;
+
+    function renderProducts() {
+        productList.innerHTML = "";
+        filteredProducts.forEach(p => {
+            const div = document.createElement("div");
+            div.className = "product";
+            div.innerHTML = `<h3>${p.name}</h3><p>€${p.price}</p><p><em>${p.category}</em></p>`;
+            div.onclick = () => openModal(p);
+            productList.appendChild(div);
+        });
+    }
+
+    function filterProducts() {
+        const category = categorySelect.value;
+        filteredProducts = category === "all" ? [...products] : products.filter(p => p.category === category);
+        sortProducts();
+    }
+
+    function sortProducts() {
+        const sort = sortSelect.value;
+        if (sort === "low") filteredProducts.sort((a,b) => a.price - b.price);
+        else if (sort === "high") filteredProducts.sort((a,b) => b.price - a.price);
+        renderProducts();
+    }
+
+    function openModal(product) {
+        selectedProduct = product;
+        modalTitle.textContent = product.name;
+        modalDescription.textContent = product.description;
+        modalPrice.textContent = `Prijs: €${product.price}`;
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+    }
+
+    addToCartBtn.onclick = () => {
+        cartItems.push(selectedProduct);
+        updateCartDisplay();
+        closeModal();
+    };
+
+    function updateCartDisplay() {
+        cart.textContent = `🛒 Winkelmand (${cartItems.length})`;
+    }
+
+    cart.onclick = () => {
+        renderCart();
+        cartModal.style.display = "flex";
+    };
+
+    function renderCart() {
+        cartItemsDiv.innerHTML = "";
+        if (cartItems.length === 0) {
+            cartItemsDiv.innerHTML = "<p>Je winkelmand is leeg.</p>";
+            cartTotal.textContent = "Totaal: €0";
+            return;
+        }
+        let total = 0;
+        cartItems.forEach(item => {
+            total += item.price;
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.innerHTML = `<strong>${item.name}</strong> – €${item.price}`;
+            cartItemsDiv.appendChild(div);
+        });
+        cartTotal.textContent = `Totaal: €${total}`;
+    }
+
+    closeCartBtn.onclick = () => {
+        cartModal.style.display = "none";
+    };
+
+    closeModalBtn.onclick = closeModal;
+    window.onclick = (e) => {
+        if (e.target === modal) closeModal();
+        if (e.target === cartModal) cartModal.style.display = "none";
+    };
+
+    categorySelect.onchange = filterProducts;
+    sortSelect.onchange = sortProducts;
+
+    renderProducts();
+</script>
+
+</body>
+</html>

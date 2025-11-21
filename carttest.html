@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winkelmand</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+        header {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        .cart-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background: #d33;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        a {
+            text-decoration: none;
+            color: #0077cc;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛍️ Je winkelmand</h1>
+</header>
+
+<div class="container">
+    <a href="index.html">← Verder winkelen</a>
+    <div id="cart-items"></div>
+    <div class="total" id="cart-total"></div>
+</div>
+
+<script>
+    const cartItemsDiv = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    function loadCart() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cartItemsDiv.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = "<p>Je winkelmand is leeg.</p>";
+            cartTotal.textContent = "";
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            total += item.price;
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.innerHTML = `
+      <span>${item.name} - €${item.price}</span>
+      <button onclick="removeItem(${index})">Verwijder</button>
+    `;
+            cartItemsDiv.appendChild(div);
+        });
+
+        cartTotal.textContent = `Totaal: €${total}`;
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+    }
+
+    loadCart();
+</script>
+
+</body>
+</html>

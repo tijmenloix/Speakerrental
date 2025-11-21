@@ -6,9 +6,10 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="speakerrental.css">
+    <link rel="stylesheet" href="https://use.typekit.net/gwg2ecu.css">
     <title>Speakerrental</title>
 </head>
-<body>
+<body class="bodyindex">
 <header>
     <section class="top">
         <article class="foto">
@@ -24,22 +25,136 @@
         </article>
         <article class="menu">
             <a class="home" href="index.html">
-                <img src="img/—Pngtree—vector%20house%20icon%20vector_4013530.png" alt="Speakerrental">
+                <img src="img/toppng.com-home-icon-free-980x898.png" alt="Speakerrental">
             </a>
             <a class="overons" href="overons.html">Over ons</a>
-            <a class="contact" href="index.html">Contact</a>
-            <a class="account" href="index.html">Account</a>
-            <a class="huurlijst" href="index.html"><img src="img/shopping-winkelmand.png.jpg" alt="huurlijst"></a>
+            <a class="contact" href="contact.html">Contact</a>
+            <a class="account" href="account.html">Account</a>
+            <span id="counter">0</span>
+            <a class="huurlijst" href="huurlijst.html"><img src="img/shopping.png" alt="huurlijst"></a>
         </article>
     </section>
     <section class="bottom">
         <article class="kiezer">
-            <a class="audio" href="index.html">Audio</a>
-            <a class="licht" href="index.html">Licht</a>
-            <a class="extra" href="index.html">Extra</a>
+            <span data-category="all" class="alle active">Alle</span>
+            <span data-category="audio" class="audio">Audio</span>
+            <span data-category="licht" class="licht">Licht</span>
+            <span data-category="extra" class="extra">Extra</span>
         </article>
     </section>
 </header>
+<main>
+    <section class="productpagina">
+        <section class="bovenkant">
+        <article class="titel">
+            <h2>Onze huuraanbiedingen</h2>
+        </article>
+        <article class="sorteren">
+            <label for="sortSelect">Sorteren op</label>
+            <select id="sortSelect">
+                <option value="none" selected>Standaard</option>
+                <option value="prijshooglaag">Prijs hoog → laag</option>
+                <option value="prijslaaghoog">Prijs laag → hoog</option>
+                <option value="alfabetisch">Alfabetisch</option>
+            </select>
+        </article>
+        </section>
+        <section class="linksrechts">
+        <section class="linkerkant">
+            <article class="filtercontainer">
+                <h2>Filteren</h2>
+                <div class="categories" id="category-bar">
+                    <span data-category="all" class="active hoofd">Alle</span>
+                    <span data-category="audio" class="hoofd">Audio</span>
+                    <span data-category="professioneel" class="subsection3">Professioneel</span>
+                    <span data-category="partyspeakers" class="subsection3">Partyspeakers</span>
+                    <span data-category="koptelefoons" class="subsection3">Koptelefoons</span>
+                    <span data-category="microfoons" class="subsection3">Microfoons</span>
+                    <span data-category="set" class="subsection3">Sets</span>
+                    <span data-category="licht" class="hoofd">Licht</span>
+                    <span data-category="spots" class="subsection3">Spots</span>
+                    <span data-category="Lasers" class="subsection3">Lasers</span>
+                    <span data-category="rookmachine" class="subsection3">Rookmachine</span>
+                    <span data-category="midi" class="subsection3">Midi-controllers</span>
+                    <span data-category="extra" class="hoofd">Extra</span>
+                    <span data-category="controllers" class="subsection3">dj-controllers</span>
+                    <span data-category="booth" class="subsection3">dj-booth</span>
+                </div>
+            </article>
+        </section>
+        <section class="rechterkant">
+            <article class="aproducten">
+                <div class="products" id="product-list"></div>
+            </article>
+        </section>
+        </section>
+    </section>
+    <div id="toast" class="toast">Toegevoegd aan huurlijst!</div>
 
+</main>
+<footer>
+    <section class="Afooter">
+        <section class="linksfooter">
+            <article class="linksfooter2">
+                <a class="black" href="index.html">Home</a>
+                <a class="black" href="overons.html">Over ons</a>
+                <a class="black" href="contact.html">Contact</a>
+                <a class="black" href="account.html">Account</a>
+                <a class="black" href="huurlijst.html">Huurlijst</a>
+            </article>
+            <article class="linksfooter1">
+                <a class="black" href="index.html">Audio</a>
+                <a class="subsection" href="index.html">Proffesioneel</a>
+                <a class="subsection" href="index.html">Partyspeakers</a>
+                <a class="subsection" href="index.html">Koptelefoons</a>
+                <a class="subsection" href="index.html">Microfoons</a>
+                <a class="subsection" href="index.html">Sets</a>
+                <a class="black" href="index.html">Licht</a>
+                <a class="subsection" href="index.html">Spots</a>
+                <a class="subsection" href="index.html">Lasers</a>
+                <a class="subsection" href="index.html">Rookmachine</a>
+                <a class="subsection" href="index.html">Midi-controllers</a>
+                <a class="black" href="index.html">Extra</a>
+                <a class="subsection" href="index.html">dj-controllers</a>
+                <a class="subsection" href="index.html">dj-booth</a>
+            </article>
+            <article class="linksfooter3">
+                <p class="vijf">Tijmen Loix</p>
+                <p class="vijf">Merellaan 6</p>
+                <p class="vijf">3690 Zutendaal</p>
+                <p class="vijf">Limburg</p>
+                <p>BTW: 3735291017</p>
+                <img class="mailimg" src="img/mail.png" alt="Mail">
+                <p class="subsection2">: tijmenloix@icloud.com</p>
+                <img class="phoneimg" src="img/telephone-icon-3614.png" alt="Phone">
+                <p class="subsection2">: +32 468 48 55 95</p>
+                <a href="https://www.facebook.com" target="_blank"><img class="facebookimg"
+                                                                        src="img/facebook-svgrepo-com.svg"
+                                                                        alt="Facebook"></a>
+                <a href="https://www.instagram.com/speakerrental" target="_blank"><img class="instagramimg"
+                                                                                       src="img/instagram-svgrepo-com.svg"
+                                                                                       alt="Instagram"></a>
+                <a href="https://www.facebook.com" target="_blank"> <img class="twitterimg"
+                                                                         src="img/twitter-svgrepo-com.svg"
+                                                                         alt="Twitter"></a>
+            </article>
+        </section>
+        <section class="copyright">
+            <p>© 2025 Speakerrental</p>
+            <img class="logofooter" src="img/speakerrentallogo.png" alt="Speakerrental">
+        </section>
+    </section>
+</footer>
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img id="modal-image" src="" alt="Productfoto">
+        <h2 id="modal-name"></h2>
+        <p id="modal-description"></p>
+        <p id="modal-price"></p>
+        <p class="bestel">Bestel</p>
+    </div>
+</div>
+<script defer src="speakerrental.js"></script>
 </body>
 </html>

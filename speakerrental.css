@@ -6,13 +6,16 @@ body {
     margin: 0;
     padding: 0;
     font-size: 16px;
-    font-family: Arial, sans-serif;
+    font-family: "articulat-cf", sans-serif;
+    font-weight: 500;
+    font-style: normal;
 }
 
 header {
     position: relative;
     margin: 0;
     padding: 0;
+    z-index: 999;
 }
 
 
@@ -84,19 +87,19 @@ header {
 }
 
 .home img {
-    width: 40px;
+    width: 28px;
     position: absolute;
-    right: 550px;
-    top: -5px;
-    padding: 3px;
+    right: 510px;
+    top: 0;
+    padding: 10px;
     border-radius: 8px;
     transition: 0.2s;
 }
 
 .overons {
     position: absolute;
-    right: 450px;
-    color: #808080;
+    right: 410px;
+    color: black;
     text-decoration: none;
     padding: 10px;
     border-radius: 8px;
@@ -105,8 +108,8 @@ header {
 
 .contact {
     position: absolute;
-    right: 350px;
-    color: #808080;
+    right: 310px;
+    color: black;
     text-decoration: none;
     padding: 10px;
     border-radius: 8px;
@@ -115,8 +118,8 @@ header {
 
 .account {
     position: absolute;
-    right: 250px;
-    color: #808080;
+    right: 210px;
+    color: black;
     text-decoration: none;
     padding: 10px;
     border-radius: 8px;
@@ -137,9 +140,16 @@ header {
 .contact:hover,
 .account:hover,
 .huurlijst img:hover,
-.home img:hover{
+.home img:hover {
     background-color: #F0F0F0;
     transition: 0.2s;
+}
+
+#counter {
+    z-index: 3;
+    position: absolute;
+    top: -13px;
+    right: 140px;
 }
 
 .bottom {
@@ -148,7 +158,7 @@ header {
     margin: 0;
     position: fixed;
     width: 100%;
-    height: 80px;
+    height: 70px;
     background-color: white;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     display: flex;
@@ -156,10 +166,11 @@ header {
     align-items: center;
 }
 
+.alle,
 .audio,
 .licht,
 .extra {
-    padding: 10px 20px;
+    padding: 8px 20px;
     margin: 30px;
     text-decoration: none;
     border: 2px solid #808080;
@@ -167,11 +178,618 @@ header {
     transition: 0.2s;
 }
 
+.alle:hover,
 .audio:hover,
 .licht:hover,
 .extra:hover {
-    background-color: #4e00ff;
-    color: white;
+    background-color: #F0F0F0;
+    color: black;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.kiezer span.active {
+    font-weight: 700;
+    color: #4e00ff;
+}
+
+.productpagina {
+    margin-top: 200px;
+    position: relative;
+}
+
+.productpagina h2 {
+    margin: 0;
+}
+
+.titel {
+    text-align: center;
+}
+
+.sorteren {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.filtercontainer {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    width: 250px;
+    margin: -20px 40px 40px 80px;
+}
+
+.filtercontainer h2 {
+    padding: 10px;
+}
+
+.categories {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
 }
 
 
+.categories span.active {
+    color: #4e00ff;
+    font-weight: bold;
+}
+
+.hoofd {
+    padding: 5px;
+    margin: 20px 5px 0 5px;
+    width: auto;
+    text-decoration: underline;
+}
+
+
+.subsection3 {
+    padding: 5px;
+    margin: 5px 0 5px 50px;
+}
+
+.categories span {
+    display: inline-block;
+    align-self: flex-start;
+}
+
+
+.categories span:hover {
+    cursor: pointer;
+}
+
+.linksrechts {
+    display: flex;
+}
+
+.rechterkant {
+    display: flex;
+
+}
+
+.products {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.products div {
+    transition: 0.1s;
+    position: relative;
+}
+
+.products div:hover {
+    transition: 0.1s;
+    cursor: pointer;
+}
+
+.productfoto {
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+}
+
+.naam {
+    position: absolute;
+    top: 270px;
+    color: black;
+}
+
+.beschrijving {
+    position: absolute;
+    top: 303px;
+    font-size: 0.9rem;
+    color: #808080;
+}
+
+.prijs {
+    position: absolute;
+    top: 365px;
+    color: #ff7e00;
+}
+
+
+.bestel img {
+    width: 20px;
+    position: absolute;
+    top: 375px;
+    right: 20px;
+    background-color: #ff7e00;
+    padding: 3px 35px;
+    border-radius: 16px;
+    transition: 0.2s;
+}
+
+.bestel img:hover {
+    background-color: #4e00ff;
+    transition: 0.2s;
+}
+
+.bestel img:active {
+    scale: 0.9;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4e00ff;
+    color: white;
+    padding: 10px 60px;
+    border-radius: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 1% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content img {
+    max-width: 20%;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* --- SLIDER --- */
+.modal-slider {
+    position: relative;
+    width: 60%;
+    margin: auto;
+    overflow: hidden;
+}
+
+.slide-wrapper {
+    display: flex;
+    transition: transform .3s ease;
+}
+
+.slide-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #4e00ff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 8px;
+}
+
+.prev {
+    left: -50px;
+}
+
+.next {
+    right: -50px;
+}
+
+.slide-btn:hover {
+    background: #ff7e00;
+}
+
+/* --- GROTE BESCHRIJVING --- */
+.modal-description {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    text-align: left;
+    line-height: 1.5rem;
+    border-top: 1px solid #ddd;
+    margin-top: 20px;
+}
+
+/*---------------------------------OVER ONS-----------------------------------*/
+
+.Atekst {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-bottom: 70px;
+}
+
+.tekst {
+    display: flex;
+    position: relative;
+    border-left: 3px solid #4e00ff;
+    margin: 150px 0 0 60px;
+    width: 500px;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 10px 10px 50px;
+}
+
+
+.wiezijnwij h2,
+.waaromwij h2,
+.producten h2,
+.service h2 {
+    font-style: italic;
+}
+
+.tekst2 {
+    display: flex;
+    position: relative;
+    border-left: 3px solid #ff7e00;
+    margin: 150px 60px 0 0;
+    width: 500px;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 10px 10px 60px;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.map img {
+    display: flex;
+    margin: 30px auto 30px auto;
+    width: 20%;
+}
+
+/*--------------------------------------CONTACT-----------------------------------*/
+.contactmain {
+    margin: 150px 0 30px 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contactcontainer {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin: 40px;
+    gap: 200px;
+}
+
+.gegevens {
+}
+
+.formulier {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: -200px;
+}
+
+.input {
+    padding: 5px 20px;
+    margin: 5px 0 25px 0;
+    width: 150px;
+}
+
+.button {
+    width: 194px;
+    height: 40px;
+    padding: 5px 20px;
+}
+
+.ibericht {
+    padding: 20px 20px;
+    margin: 5px 0 25px 0;
+    resize: vertical;
+}
+
+.map {
+    width: 300px;
+    height: auto;
+    margin-top: -90px;
+    margin-left: -350px;
+}
+
+/*-------------------------------------FOOTER------------------------------------*/
+footer {
+    display: flex;
+    width: 100%;
+    height: 500px;
+    bottom: 0;
+    background-color: #F0F0F0;
+    justify-content: center;
+}
+
+.Afooter {
+    display: flex;
+    flex-direction: column;
+}
+
+.linksfooter {
+    display: flex;
+    justify-content: center;
+    text-align: left;
+    color: #808080;
+    margin-top: 50px;
+    gap: 300px;
+}
+
+
+.linksfooter1 {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.subsection {
+    margin-left: 30px;
+    color: #808080;
+}
+
+.subsection2 {
+    margin-left: 30px;
+    color: #606060;
+}
+
+.black {
+    color: #606060;
+    margin: 10px 0 10px 0;
+
+}
+
+.linksfooter2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.linksfooter3 {
+    position: relative;
+    color: #606060;
+    top: 30px;
+}
+
+.vijf {
+    margin: 0;
+}
+
+.mailimg {
+    position: absolute;
+    width: 20px;
+    top: 143px;
+}
+
+.phoneimg {
+    position: absolute;
+    width: 18px;
+    top: 174px;
+    left: 2px;
+}
+
+.copyright {
+    position: relative;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.copyright img {
+    position: absolute;
+    width: 200px;
+    left: -20px;
+    bottom: -20px;
+}
+
+.facebookimg {
+    width: 30px;
+    position: absolute;
+    top: 220px;
+    transition-duration: 0.2s;
+}
+
+.instagramimg {
+    width: 30px;
+    position: absolute;
+    top: 220px;
+    left: 50px;
+    transition-duration: 0.2s;
+}
+
+.twitterimg {
+    width: 30px;
+    position: absolute;
+    top: 220px;
+    left: 100px;
+    transition-duration: 0.2s;
+}
+
+.facebookimg:hover,
+.instagramimg:hover,
+.twitterimg:hover {
+    scale: 1.3;
+    transition-duration: 0.2s;
+}
+
+
+/*----------------------------------HUURLIJST--------------------------*/
+.mainhuurlijst {
+    min-height: 400px;
+}
+
+#cart-list {
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid #ff7e00;
+    padding: 10px;
+    margin: 130px auto 10px auto;
+    width: 95%;
+}
+
+.cartItem {
+    position: relative;
+    border: 2px solid #808080;
+    width: 100%;
+    margin: 10px;
+    height: 100px;
+}
+
+.cartItem img {
+    width: 70px;
+    padding: 10px 20px;
+}
+
+.huurlijstnaam {
+    position: absolute;
+    top: 5px;
+    left: 120px;
+}
+
+.beschrijvinghuurlijst {
+    position: absolute;
+    top: 40px;
+    left: 120px;
+}
+
+.huurlijstprijs {
+    position: absolute;
+    top: 45px;
+    right: 30px;
+}
+
+.aantal {
+    position: absolute;
+    top: 45px;
+    right: 290px;
+}
+
+.verwijder {
+    position: absolute;
+    top: 25px;
+    right: 325px;
+    padding: 1px 8px;
+}
+
+.toevoegen {
+    position: absolute;
+    top: 25px;
+    right: 285px;
+}
+
+.slash {
+    position: absolute;
+    top: 10px;
+    right: 314px;
+}
+
+.toast2 {
+    z-index: 5;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4e00ff;
+    color: white;
+    padding: 10px 60px;
+    border-radius: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.toast2.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#totaal-prijs {
+    display: inline-block;
+    float: right;
+    font-weight: bold;
+    margin: 20px 0 20px 40px;
+    color: white;
+    background-color: #4e00ff;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#bestellen-btn {
+    display: inline-block;
+    float: right;
+    font-weight: bold;
+    margin: 20px 60px 20px 40px;
+    color: white;
+    background-color: #ff7e00;
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: none;
+    transition-duration: 0.2s;
+
+}
+
+#bestellen-btn:hover {
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    transition-duration: 0.2s;
+}
+
+
+/*----------------------------------ACCOUNT-------------------------------*/
+
+
+.accountmain {
+    margin: 200px;
+    text-align: center;
+
+}
