@@ -122,7 +122,7 @@ function renderProducts() {
                 <h3 class="naam">${p.name}</h3>
                 <p class="beschrijving">${p.beschrijving}</p>
                 <p class="prijs">€${p.price}/weekend</p>
-                <h3 class="bestel" data-id="${p.id}"><img src="/img/shoppingwit.png" alt="winkelmand"></h3>
+                <h3 class="bestel" data-id="${p.id}"><img src="/img/hkpro121.png" alt="winkelmand"></h3>
                 
             `;
 
@@ -153,8 +153,6 @@ document.addEventListener("click", (e) => {
         renderProducts();
     }
 });
-
-
 const sortSelect = document.getElementById("sortSelect");
 
 const originalProducts = [...products]
